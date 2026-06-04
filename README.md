@@ -1,4 +1,4 @@
-# 🦾 SO-ARM100 — Préhenseur Souple / Soft Gripper
+# SO-ARM100 — Préhenseur Souple / Soft Gripper
 
 > **FR** — Développement d'un préhenseur souple anisotrope pour le robot SO-ARM100 (LeRobot / Hugging Face) et évaluation comparée avec un préhenseur rigide pour la manipulation d'objets fragiles.
 >
@@ -8,7 +8,7 @@
 
 ---
 
-## 🎯 Objectif / Objective
+## Objectif / Objective
 
 **FR** — Ce stage vise à concevoir, imprimer et évaluer un préhenseur souple à structure anisotrope pour le bras robotique open-source SO-ARM100. Les modèles d'apprentissage par imitation entraînés sur le préhenseur rigide seront transférés sur le préhenseur souple, et une étude comparative quantitative sera conduite.
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 🔬 Verrous scientifiques / Scientific Challenges
+## Verrous scientifiques / Scientific Challenges
 
 - **FR** Transfert de politique sans ré-entraînement (*zero-shot transfer*) entre préhenseurs de compliance différente
 - **FR** Impression de structures souples anisotropes via [IceSL](https://icesl.loria.fr/) (LORIA/Inria)
@@ -25,7 +25,7 @@
 
 ---
 
-## 🗂️ Structure du dépôt / Repository Structure
+## Structure du dépôt / Repository Structure
 
 ```
 SO-ARM100-SoftGripper/
@@ -44,7 +44,7 @@ SO-ARM100-SoftGripper/
 
 ---
 
-## 🛠️ Stack technique / Tech Stack
+## Stack technique / Tech Stack
 
 | Outil | Rôle |
 |-------|------|
@@ -55,7 +55,7 @@ SO-ARM100-SoftGripper/
 
 ---
 
-## 📚 Références / References
+## Références / References
 
 - Hugging Face LeRobot — https://github.com/huggingface/lerobot
 - SO-ARM100 GitHub — https://github.com/TheRobotStudio/SO-ARM100
@@ -63,8 +63,8 @@ SO-ARM100-SoftGripper/
 
 ---
 
-## 📬 Contact
+## Contact
 
-📧 [firstname.name@inria.fr] — `Candidature Stage SO-ARM100-SoftGripper – [Votre Nom]`
+[firstname.name@inria.fr] — `Candidature Stage SO-ARM100-SoftGripper – [Votre Nom]`
 
 *Voir l'[organisation](https://github.com/research-Polytech-Internships) pour tous les sujets disponibles.*
