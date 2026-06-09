@@ -98,8 +98,8 @@ Chaque commit est une trace horodatée de ton travail. Minimum **3 commits par s
 ### 🛠️ Environnement de travail à maîtriser
 
 **Semaine 1 — Checklist d'installation**
-- [ ] Cloner le repo SO-ARM100 : `git clone https://github.com/TheRobotStudio/SO-ARM100`
-- [ ] Installer LeRobot : `pip install lerobot`
+- [x] Cloner le repo SO-ARM100 : `git clone https://github.com/TheRobotStudio/SO-ARM100`
+- [x] Installer LeRobot : `pip install lerobot`
 - [ ] Vérifier la communication avec les servomoteurs (port série, IDs)
 - [ ] Effectuer un premier mouvement téléopéré
 - [ ] Installer IceSL : https://icesl.loria.fr/

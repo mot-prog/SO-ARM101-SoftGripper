@@ -1,7 +1,9 @@
 import sys
 import time
+
 from lerobot.motors.feetech import FeetechMotorsBus
-from robot_config import PORT_USB, MOTEURS_FOLLOWER
+
+from robot_config import MOTEURS_FOLLOWER, PORT_USB
 
 id_to_name = {
     1: "shoulder_pan",
@@ -9,10 +11,10 @@ id_to_name = {
     3: "elbow_flex",
     4: "wrist_flex",
     5: "wrist_roll",
-    6: "gripper"
+    6: "gripper",
 }
 
-# longueur 
+# longueur
 if len(sys.argv) != 2:
     print("Erreur: Précisez le numéro du moteur.")
     sys.exit(1)
@@ -25,10 +27,7 @@ if moteur_id not in id_to_name:
 
 nom_moteur = id_to_name[moteur_id]
 
-bus = FeetechMotorsBus(
-    port=PORT_USB,
-    motors={nom_moteur: MOTEURS_FOLLOWER[nom_moteur]}
-)
+bus = FeetechMotorsBus(port=PORT_USB, motors={nom_moteur: MOTEURS_FOLLOWER[nom_moteur]})
 
 bus.connect()
 
@@ -37,11 +36,14 @@ time.sleep(1)
 position_actuelle = bus.read("Present_Position", nom_moteur, normalize=False)
 print(position_actuelle)
 
-nouvelle_position = position_actuelle + 100
+# -200 for motor 3
+nouvelle_position = position_actuelle + 200
 
 time.sleep(1)
+# bus.write("Goal_Position", nom_moteur, nouvelle_position, normalize=False)
+# time.sleep(3)
 
-for i in range(5):   
+for i in range(5):
     bus.write("Goal_Position", nom_moteur, nouvelle_position, normalize=False)
 
     time.sleep(0.5)
@@ -50,6 +52,9 @@ for i in range(5):
 
     time.sleep(0.5)
 
+bus.write("Goal_Position", nom_moteur, position_actuelle, normalize=False)
+
+# bus.write("Goal_Position", nom_moteur, 2000, normalize=False)
 time.sleep(0.5)
 
-bus.disconnect()    
+bus.disconnect()
