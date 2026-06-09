@@ -1,0 +1,1 @@
+TODO: lancer le script de joint limit `lerobot-find-joint-limits --robot.type=so100_follower --robot.port=/dev/ttyACM0` à la récéption du leader
