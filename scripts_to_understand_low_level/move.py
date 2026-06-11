@@ -2,8 +2,7 @@ import sys
 import time
 
 from lerobot.motors.feetech import FeetechMotorsBus
-
-from robot_config import MOTEURS_FOLLOWER, PORT_USB
+from robot_config import LIMITES_MOTEURS, MOTEURS_FOLLOWER, PORT_USB
 
 # Dictionnaire de correspondance ID -> Nom du moteur
 id_to_name = {
@@ -33,6 +32,15 @@ if moteur_id not in id_to_name:
 
 nom_moteur = id_to_name[moteur_id]
 
+mini, maxi = LIMITES_MOTEURS[nom_moteur]
+if valeur_cible < mini or valeur_cible > maxi:
+    print(
+        f"❌ OPÉRATION ANNULÉE : Le moteur {nom_moteur} est limité entre {mini} et {maxi}."
+    )
+
+    sys.exit(1)
+
+
 # Initialisation du bus uniquement pour le moteur ciblé
 bus = FeetechMotorsBus(port=PORT_USB, motors={nom_moteur: MOTEURS_FOLLOWER[nom_moteur]})
 bus.connect()
@@ -41,7 +49,7 @@ position_actuelle = bus.read("Present_Position", nom_moteur, normalize=False)
 print(f"📍 Position actuelle de {nom_moteur} (ID {moteur_id}) : {position_actuelle}")
 
 
-def mouvement_fluide_solo(bus, nom_moteur, depart, arrivee, duree=2.0, frequence_hz=40):
+def mouvement_fluide_solo(bus, nom_moteur, depart, arrivee, duree=1.0, frequence_hz=40):
     """Génère une trajectoire fluide pour un seul moteur avec un FPS fixe."""
     etapes = int(duree * frequence_hz)
     delai = 1.0 / frequence_hz
@@ -56,7 +64,7 @@ def mouvement_fluide_solo(bus, nom_moteur, depart, arrivee, duree=2.0, frequence
 
 
 print(f"🚀 Déplacement fluide vers {valeur_cible} en ~2.0s...")
-mouvement_fluide_solo(bus, nom_moteur, position_actuelle, valeur_cible, duree=2.0)
+mouvement_fluide_solo(bus, nom_moteur, position_actuelle, valeur_cible)
 
 bus.disconnect(disable_torque=False)
 print("✅ Mouvement terminé. Le moteur reste sous tension (rigide).")

@@ -14,6 +14,16 @@ from lerobot.motors.motors_bus import Motor, MotorNormMode
 
 PORT_USB = "/dev/ttyACM0"
 
+# Limites strictes issues de la calibration matérielle (None.json)
+LIMITES_MOTEURS = {
+    "shoulder_pan": (726, 3460),
+    "shoulder_lift": (809, 3212),
+    "elbow_flex": (931, 3188),
+    "wrist_flex": (852, 3214),
+    "wrist_roll": (0, 4095),
+    "gripper": (1550, 3066),
+}
+
 MOTEURS_FOLLOWER = {
     "shoulder_pan": Motor(id=1, model="sts3215", norm_mode=MotorNormMode.DEGREES),
     "shoulder_lift": Motor(id=2, model="sts3215", norm_mode=MotorNormMode.DEGREES),

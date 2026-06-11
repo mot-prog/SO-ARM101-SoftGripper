@@ -1,7 +1,6 @@
 import tkinter as tk
 
 from lerobot.motors.feetech import FeetechMotorsBus
-
 from robot_config import MOTEURS_FOLLOWER, PORT_USB
 
 # limites raporchées au cas ou
