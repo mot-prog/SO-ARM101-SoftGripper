@@ -37,7 +37,7 @@ position_actuelle = bus.read("Present_Position", nom_moteur, normalize=False)
 print(position_actuelle)
 
 # -200 for motor 3
-nouvelle_position = position_actuelle + 200
+nouvelle_position = position_actuelle + 100
 
 time.sleep(1)
 # bus.write("Goal_Position", nom_moteur, nouvelle_position, normalize=False)

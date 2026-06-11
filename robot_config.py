@@ -1,6 +1,16 @@
 from lerobot.motors.motors_bus import Motor, MotorNormMode
 
-#enter in .venv :  source .venv/bin/activate   
+# enter in .venv :  source .venv/bin/activate
+# lerobot-find-port
+
+# lerobot-calibrate --robot.type=so100_follower --robot.port=/dev/ttyACM0
+# -------------------------------------------
+# NAME            |    MIN |    POS |    MAX
+# shoulder_pan    |    726 |   2114 |   3460
+# shoulder_lift   |    809 |    825 |   3212
+# elbow_flex      |    931 |   3153 |   3188
+# wrist_flex      |    852 |    873 |   3214
+# gripper         |   1638 |   1674 |   3066
 
 PORT_USB = "/dev/ttyACM0"
 
