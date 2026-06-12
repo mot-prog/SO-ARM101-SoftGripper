@@ -12,7 +12,16 @@ from lerobot.motors.motors_bus import Motor, MotorNormMode
 # wrist_flex      |    852 |    873 |   3214
 # gripper         |   1638 |   1674 |   3066
 
-PORT_USB = "/dev/ttyACM0"
+# GRIPPER CALIRBATIONS
+# "gripper": {
+#         "id": 6,
+#         "drive_mode": 0,
+#         "homing_offset": 913,
+#         "range_min": 196,
+#         "range_max": 3334
+#     }
+
+PORT_USB = "/dev/ttyACM1"
 
 # Limites strictes issues de la calibration matérielle (None.json)
 LIMITES_MOTEURS = {
@@ -21,7 +30,7 @@ LIMITES_MOTEURS = {
     "elbow_flex": (931, 3188),
     "wrist_flex": (852, 3214),
     "wrist_roll": (0, 4095),
-    "gripper": (1550, 3066),
+    "gripper": (1550, 6000),
 }
 
 MOTEURS_FOLLOWER = {
