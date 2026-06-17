@@ -5,7 +5,7 @@ Là où la robotique industrielle classique cherche la plus haute précision pos
 Cette "compliance" (capacité à se conformer) permet de manipuler des objets fragiles, asymétriques ou de formes aléatoires sans les endommager, là où une pince métallique classique échouerait.
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/compliant_gripper_illustration.png" alt="Compliant_gripper" width="30%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/compliant_gripper_illustration.png" alt="Compliant_gripper" width="30%" style="border-radius: 15px;"><br><br>
   <em>Figure 1 : Exemple de compliant gripper, ou préhenseur souple.</em>
 </p>
 
@@ -20,11 +20,11 @@ L'idée de concevoir des préhenseurs déformables s'inspire directement du biom
 * **Années 2010 :** L'expansion du domaine avec le *Granular Jamming* (un ballon rempli de particules qui se fige lorsqu'on y fait le vide) et les réseaux pneumatiques en silicone (qui se courbent sous la pression de l'air).
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/biomimetisme.jpg" alt="Biomimétisme" width="40%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/biomimetisme.jpg" alt="Biomimétisme" width="40%" style="border-radius: 15px;">
   &nbsp; &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/jamming_grippers.png" alt="Jamming Grippers" width="40%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/jamming_grippers.png" alt="Jamming Grippers" width="40%" style="border-radius: 15px;">
   &nbsp; &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/finray.jpg" alt="Fin Ray" width="14.2%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/finray.jpg" alt="Fin Ray" width="14.2%" style="border-radius: 15px;"><br><br>
   <em>Figure 2 : TentacleGripper par FESTO. Figure 3 : Préhenseurs à blocage granulaire. Figure 4 : Effet Fin Ray.</em>
 </p>
 
@@ -56,13 +56,13 @@ Un squelette souple traversé par des câbles internes. Un servomoteur tire sur 
 <br>
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/pneumatic_grippers.jpg" alt="Pneumatique" width="23%" style="border-radius: 10px;">
+  <img src="../Images/Rapport_de_recherche/pneumatic_grippers.jpg" alt="Pneumatique" width="23%" style="border-radius: 10px;">
   &nbsp;
-  <img src="../images/Rapport_de_recherche/jamming_grippers.jpg" alt="Granulaire" width="23%" style="border-radius: 10px;">
+  <img src="../Images/Rapport_de_recherche/jamming_grippers.jpg" alt="Granulaire" width="23%" style="border-radius: 10px;">
   &nbsp;
-  <img src="../images/Rapport_de_recherche/finray_festo.jpg" alt="Fin Ray" width="23%" style="border-radius: 10px;">
+  <img src="../Images/Rapport_de_recherche/finray_festo.jpg" alt="Fin Ray" width="23%" style="border-radius: 10px;">
   &nbsp;
-  <img src="../images/Rapport_de_recherche/tendon_grippers.jpg" alt="Tendons" width="23%" style="border-radius: 10px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/tendon_grippers.jpg" alt="Tendons" width="23%" style="border-radius: 10px;"><br><br>
   <em>Figure 5 : De gauche à droite : Préhenseur pneumatique, à blocage granulaire, à effet Fin Ray, et à tendons.</em>
 </p>
 
@@ -74,9 +74,9 @@ Pour concevoir un préhenseur efficace, partons de la solution déjà proposée 
 
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/compliant_gripper.png" alt="Préhenseur compliant basique SO-ARM101" width="30%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/compliant_gripper.png" alt="Préhenseur compliant basique SO-ARM101" width="30%" style="border-radius: 15px;">
   &nbsp;
-  <img src="../images/Rapport_de_recherche/maker_world_gripper.png" alt="Granulaire" width="27%" style="border-radius: 10px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/maker_world_gripper.png" alt="Granulaire" width="27%" style="border-radius: 10px;"><br><br>
   <em>Figure 6 : De gauche à droite : Préhenseur compliant basique SO-ARM101, Préhenseur à effet Fin Ray de "GauravMM" sur MakerWorld</em>
 </p>
 
@@ -110,7 +110,7 @@ Un préhenseur 100% en TPU est globalement trop mou, ce qui fait perdre en préc
 En chirurgie, ou pour manipuler des objets délicats, le retour d'effort est précieux pour ne pas léser les tissus ou écraser l'objet. L'objectif initial était d'intégrer des capteurs FSR (*Force Sensitive Resistors*) directement dans la zone de contact. Cependant, comme détaillé dans la section suivante, cette intégration se heurte aux contraintes physiques de la compliance, imposant un positionnement géométrique très spécifique.
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/force_feedback.png" alt="Capteur de force" width="40%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/force_feedback.png" alt="Capteur de force" width="40%" style="border-radius: 15px;"><br><br>
   <em>Figure 10 : Exemple de préhenseur souple (b) instrumenté avec un capteur de force (a).</em>
 </p>
 
@@ -149,7 +149,7 @@ Pour pallier ce problème tout en conservant le retour d'effort, le choix a ét�
 Le design retenu pour ce projet se décline en deux configurations exploitant l'effet *Fin Ray* : une version classique à 2 doigts opposés, et une version à 4 doigts (deux de chaque côté) pour optimiser l'enveloppement et la stabilité de l'objet manipulé. Afin d'évaluer l'impact du matériau sur la préhension, ces architectures seront développées en parallèle selon deux procédés : une version imprimée en 3D (TPU 95A) et une version moulée (Silicone 20A).
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/4fingers.jpg" alt="Préhenseur à 4 doigts" width="40%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/4fingers.jpg" alt="Préhenseur à 4 doigts" width="40%" style="border-radius: 15px;"><br><br>
   <em>Figure 11 : Préhenseur à effet Fin Ray (Exemple de la configuration à 4 doigts).</em>
 </p>
 
@@ -210,11 +210,11 @@ Une étude très récente (*Modeling and modification of fin-ray effect grippers
 Selon leurs résultats, **ce nouveau design d'adaptateur améliore la capacité de charge de 150 %**.
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/fixed_clamp_1.jpg" alt="Concept de Fixed Clamp 1" width="25%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/fixed_clamp_1.jpg" alt="Concept de Fixed Clamp 1" width="25%" style="border-radius: 15px;">
   &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/fixed_clamp_2.jpg" alt="Concept de Fixed Clamp 2" width="28%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/fixed_clamp_2.jpg" alt="Concept de Fixed Clamp 2" width="28%" style="border-radius: 15px;">
   &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/fixed_clamp_3.jpg" alt="Concept de Fixed Clamp 3" width="34%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/fixed_clamp_3.jpg" alt="Concept de Fixed Clamp 3" width="34%" style="border-radius: 15px;"><br><br>
   <em>Figure 12 : Préhenseur avec nageoire "pincée" (fixed clamp) tiré de l'étude citée ci-dessus.</em>
 </p>
 
@@ -232,11 +232,11 @@ La compliance "naïve" d'origine a été remplacée par un effecteur exploitant 
 Les captures ci-dessous mettent en évidence le saut technologique entre la version initiale évidée du SO-ARM101 et le nouveau design développé intégrant les traverses obliques et la bride de fixation :
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/Robot_assembly_comparison_1.png" alt="Comparaison 1" width="30%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/Robot_assembly_comparison_1.png" alt="Comparaison 1" width="30%" style="border-radius: 15px;">
   &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/Robot_assembly_comparison_2.png" alt="Comparaison 2" width="30%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/Robot_assembly_comparison_2.png" alt="Comparaison 2" width="30%" style="border-radius: 15px;">
   &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/Robot_assembly_comparison_3.png" alt="Comparaison 3" width="30%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/Robot_assembly_comparison_3.png" alt="Comparaison 3" width="30%" style="border-radius: 15px;"><br><br>
   <em>Figure 13 : Comparaison visuelle et structurelle entre le gripper d'origine et la nouvelle version optimisée (Screenshot de Fusion 360).</em>
 </p>
 
@@ -244,7 +244,7 @@ Les captures ci-dessous mettent en évidence le saut technologique entre la vers
 Afin de valider la conformité géométrique de notre modèle, une comparaison directe a été effectuée entre notre modèle CAO et le modèle théorique validé par l'étude de Sheikhsofla et al. (2025) :
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/Rapport_de_recherchecomparison_with_study.png" alt="Comparaison avec l'étude" width="35%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/Rapport_de_recherchecomparison_with_study.png" alt="Comparaison avec l'étude" width="35%" style="border-radius: 15px;"><br><br>
   <em>Figure 14 : Confrontation de notre design CAO face au modèle de référence à bride fixe (Fixed Clamp) de la littérature. (Screenshot de Fusion 360)</em>
 </p>
 
@@ -252,11 +252,11 @@ Afin de valider la conformité géométrique de notre modèle, une comparaison d
 Voici le rendu final de l'assemblage complet de cette première version (V1) fonctionnelle, intégrée directement à la cinématique globale et aux actionneurs du bras robotique :
 
 <p align="center">
-  <img src="../images/Rapport_de_recherche/Robot_assembly_gripper.png" alt="Vue détaillée préhenseur" width="30%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/Robot_assembly_gripper.png" alt="Vue détaillée préhenseur" width="30%" style="border-radius: 15px;">
   &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/Robot_assembly_gripper_2.png" alt="Vue de face préhenseur" width="30%" style="border-radius: 15px;">
+  <img src="../Images/Rapport_de_recherche/Robot_assembly_gripper_2.png" alt="Vue de face préhenseur" width="30%" style="border-radius: 15px;">
   &nbsp; &nbsp;
-  <img src="../images/Rapport_de_recherche/Robot_assembly_whole.png" alt="Vue globale robot" width="30%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Rapport_de_recherche/Robot_assembly_whole.png" alt="Vue globale robot" width="30%" style="border-radius: 15px;"><br><br>
   <em>Figure 15 : Intégration CAO finale de la V1 du préhenseur souple sur le bras SO-ARM101. (Screenshot de Fusion 360)</em>
 </p>
 
