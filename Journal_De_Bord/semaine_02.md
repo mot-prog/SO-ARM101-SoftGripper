@@ -3,17 +3,17 @@
 ## ✅ Ce que j'ai fait cette semaine
 
 <p align="center">
-  <img src="../images/Journal/gripper_first_test.jpg" alt="Test du préhenseur" width="40%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Journal/gripper_first_test.jpg" alt="Test du préhenseur" width="40%" style="border-radius: 15px;"><br><br>
   <em>Figure 1 : Premier test d'intégration du préhenseur à effet Fin Ray (FRE).</em>
 </p>
 
 <p align="center">
-  <img src="../images/Journal/Parallel_gripper.png" alt="Préhenseur à mâchoires parallèles" width="40%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Journal/Parallel_gripper.png" alt="Préhenseur à mâchoires parallèles" width="40%" style="border-radius: 15px;"><br><br>
   <em>Figure 2 : Modélisation du préhenseur souple à mâchoires parallèles.</em>
 </p>
 
 <p align="center">
-  <img src="../images/Journal/Parallel_gripper_real.jpg" alt="Préhenseur à mâchoires parallèles" width="40%" style="border-radius: 15px;"><br><br>
+  <img src="../Images/Journal/Parallel_gripper_real.jpg" alt="Préhenseur à mâchoires parallèles" width="40%" style="border-radius: 15px;"><br><br>
   <em>Figure 3 : Photo du préhenseur souple à mâchoires parallèles.</em>
 </p>
 
