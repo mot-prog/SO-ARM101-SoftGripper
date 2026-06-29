@@ -21,7 +21,7 @@ from lerobot.motors.motors_bus import Motor, MotorNormMode
 #         "range_max": 3334
 #     }
 
-PORT_USB = "/dev/ttyACM1"
+PORT_USB = "/dev/ttyACM0"
 
 # Limites strictes issues de la calibration matérielle (None.json)
 LIMITES_MOTEURS = {
@@ -30,7 +30,7 @@ LIMITES_MOTEURS = {
     "elbow_flex": (931, 3188),
     "wrist_flex": (852, 3214),
     "wrist_roll": (0, 4095),
-    "gripper": (1550, 6000),
+    "gripper": (1300, 2800),
 }
 
 MOTEURS_FOLLOWER = {
