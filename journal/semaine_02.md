@@ -28,7 +28,7 @@
 
 ## 📋 Plan pour la semaine prochaine
 
-- [ ] Finaliser l'inventaire et la sélection des modèles pré-entraînés SOTA (ACT, SmolVLA) les plus adaptés pour notre application sur le SO-101.
+- [x] Finaliser l'inventaire et la sélection des modèles pré-entraînés SOTA (ACT, SmolVLA) les plus adaptés pour notre application sur le SO-101.
 - [ ] Configurer un environnement de simulation local sous LeRobot pour tester virtuellement le comportement d'une politique d'action avant son déploiement matériel.
 - [ ] Développer un script de test appliquant des filtres et transformations d'images en temps réel sur le flux d'une webcam pour préparer la phase de généralisation visuelle.
 
