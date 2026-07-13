@@ -37,7 +37,7 @@
 
 - [x] Réaliser l'adressage électronique et le flashage des IDs (6 à 1) de la mémoire EEPROM de chaque moteur du bras Leader.
 - [x] Procéder à la calibration cinématique globale du duo Leader/Follower via le script natif `lerobot-calibrate`.
-- [ ] Enregistrer les premières démonstrations physiques propres (50+ épisodes) sur une tâche de saisie rigide simple pour valider la pipeline d'imitation learning
+- [x] Enregistrer les premières démonstrations physiques propres (50+ épisodes) sur une tâche de saisie rigide simple pour valider la pipeline d'imitation learning
 - [ ] mettre en place plusieurs mouvements différents pour diversiffiers les tests en rigide et souple (peut s'étaller sur les semaines restantes).
 
 ## ❓ Questions pour l'encadrant
