@@ -1,5 +1,11 @@
 # Smovla
 
+## Dataset red cylinder rgb
+
+# Smolvla
+
+### pickup cylinder rgb
+
 ### Test de smolvla à 8000 essais (4h training):
 
 Résultats très intéréssants.
@@ -24,3 +30,11 @@ Résultats très intéréssants.
   Une fois le cylindre attrapé, le dépo dans la boîte se fait pratiquement sans problèmes. Parfois il le dépose trop proche, mais globalement il le dépose correctement du moment que je laisse la boîte dans sa zone de confort.
 
 **CCL**: J'espère qu'à 30 000 essais il arrivera à pick up dans une zone bien plus grande. Je pense que globalement il sera meilleurs qu'ACT mais sincèrement je ne pense pas arriver au 70% de succès.
+
+### Test de smolvla à 30 000 essais :
+
+Les résultats sont vraiments décevants. On a excatement les même avantages et inconvénients qu'à 16000 essais. Impossible d'attrapper le cylindre. Un fois attrapé il arrive à le déposer dans la boîte si et seulement si celle-ci est dans sa zone de confort.
+
+**ccl :** Je ne sais pas si j'ai fait une erreure quelque part mais par rapport à cette procédure ACT est bien plus intéressant et moins coûteux.
+
+> ce test est à refaire sous des conditions lumineuses différentes.

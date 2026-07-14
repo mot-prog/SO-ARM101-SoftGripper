@@ -1,6 +1,6 @@
 # ACT
 
-## Dataset red cylinder
+## Dataset red cylinder rgb
 
 **Observation :**
 
