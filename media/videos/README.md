@@ -3,31 +3,15 @@
 **Folder :** https://cloud.polytech-lille.fr/index.php/s/oqkPGpWx9XMQPon
 
 ## Teleoperations
-
-<video width="100%" controls>
-  <source src="https://cloud.polytech-lille.fr/index.php/s/3KcH5Q6pbGHsryW/download" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
-
-<br>
-
-<video width="100%" controls>
-  <source src="https://cloud.polytech-lille.fr/index.php/s/tGfqADzgn8jfaey/download" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+[teleop1](https://cloud.polytech-lille.fr/index.php/s/3KcH5Q6pbGHsryW)
+[teleop2](https://cloud.polytech-lille.fr/index.php/s/tGfqADzgn8jfaey)
 
 ## Experimentations of policies
 
-### ACT 30 000 steps
+### ACT
 
-<video width="100%" controls>
-  <source src="https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9/download" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+[act30000_pick_up_red_cylinder](https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9)
 
-### SMOLVLA 16 000 steps
+### SMOLVLA
 
-<video width="100%" controls>
-  <source src="https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME/download" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+[smolvla16000_pick_up_red_cylinder](https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME)
