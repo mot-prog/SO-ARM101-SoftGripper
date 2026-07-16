@@ -4,4 +4,4 @@ Carnet_de_bord/
 .vscode/
 __pycache__/
 outputs
-videos/
+*.mp4
