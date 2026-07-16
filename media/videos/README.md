@@ -9,10 +9,10 @@
 
 ## Experimentations of policies
 
-### ACT 30 000 steps
+### ACT
 
-[act30000](https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9)
+[act30000_pick_up_red_cylinder](https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9)
 
-### SMOLVLA 16 000 steps
+### SMOLVLA
 
-[smolvla16000](https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME)
+[smolvla16000_pick_up_red_cylinder](https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME)
