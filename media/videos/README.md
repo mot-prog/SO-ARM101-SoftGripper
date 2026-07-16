@@ -4,15 +4,30 @@
 
 ## Teleoperations
 
-![teleop1](https://cloud.polytech-lille.fr/index.php/s/3KcH5Q6pbGHsryW)
-![teleop2](https://cloud.polytech-lille.fr/index.php/s/tGfqADzgn8jfaey)
+<video width="100%" controls>
+  <source src="https://cloud.polytech-lille.fr/index.php/s/3KcH5Q6pbGHsryW/download" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<br>
+
+<video width="100%" controls>
+  <source src="https://cloud.polytech-lille.fr/index.php/s/tGfqADzgn8jfaey/download" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 ## Experimentations of policies
 
 ### ACT 30 000 steps
 
-![act30000](https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9)
+<video width="100%" controls>
+  <source src="https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9/download" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 ### SMOLVLA 16 000 steps
 
-![smolvla16000](https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME)
+<video width="100%" controls>
+  <source src="https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME/download" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
