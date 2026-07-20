@@ -3,7 +3,7 @@
 https://huggingface.co/docs/lerobot/v0.6.0/en/video_encoding_parameters#depth-streams
 
 Les données de profondeurs sont reçu sur 16 bits entiers ou des float 32 bits. C'est bien trop lours pour une IA qui doit les lire en 8bits. On concatene ces données sous cette forme :
-![depthSteam](../../../media/pictures/depth_stream.png)
+![depthSteam](../../media/pictures/depth_stream.png)
 
 Certains paramètres sont personnalisables et on chacun un rôle :
 | Parameter | Type | Default | Description |

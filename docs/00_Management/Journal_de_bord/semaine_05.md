@@ -48,13 +48,13 @@
 
 ## 📋 Plan pour la semaine prochaine
 
-- [ ] Mener l'entraînement de la politique SmolVLA à son terme et rédiger un rapport d'expérimentation comparant ses métriques face à ACT.
+- [x] Mener l'entraînement de la politique SmolVLA à son terme et rédiger un rapport d'expérimentation comparant ses métriques face à ACT.
 
 - [ ] Analyser la documentation sur les "Video Transforms" pour comprendre comment injecter du bruit et des variations visuelles dans l'entraînement afin de forcer l'IA à mieux généraliser sa compréhension spatiale.
 
 - [ ] Étudier les bases techniques de l'implémentation d'un _Reward Model_ dans la perspective d'appliquer la méthode HIL-SERL.
 
-- [ ] Optimiser l'encodeur de la caméra RealSense en trouvant les valeurs idéales pour les paramètres `--dataset.depth_encoder.depth_min` et `depth_max`.
+- [x] Optimiser l'encodeur de la caméra RealSense en trouvant les valeurs idéales pour les paramètres `--dataset.depth_encoder.depth_min` et `depth_max`.
 
 - [ ] mettre en place plusieurs mouvements différents pour diversiffiers les tests en rigide et souple (peut s'étaller sur les semaines restantes).
 
