@@ -38,3 +38,21 @@ Les résultats sont vraiments décevants. On a excatement les même avantages et
 **ccl :** Je ne sais pas si j'ai fait une erreure quelque part mais par rapport à cette procédure ACT est bien plus intéressant et moins coûteux.
 
 > ce test est à refaire sous des conditions lumineuses différentes.
+
+## Dataset cube 2 cam
+
+**Observations :**
+
+**Task:** Pick up a cube from a random position and place it into a box.
+**Variable:** Position of the target box.
+
+| Box Position        | Trials | Successes | Success Rate | Observations                                                                                                                                                                 |
+| :------------------ | :----- | :-------- | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Right**           | 10     | 5         | 50%          | Unable to rotate when the cube isn't facing the camera. Sometimes hit the box whan placement but good success.                                                               |
+| **Top Right**       | 10     | 3         | 30%          | Same rotation issue. Try to catch it to far away. It is often to low o place it so it moves the box.                                                                         |
+| **Top Left**        | 10     | 4         | 40%          | Much more able to catch the cube. But struggle to place it with the distance. Often tries to place it on the left.                                                           |
+| **Left**            | 10     | 2         | 20%          | Handle way better the rotation. But unpresize when it comes to take it. Too low to place it in the box, it pushes it on the side.                                            |
+| **Middle (Center)** | 10     | 2         | 20%          | Most of the time tries to take the box. It tries first to take the cube to far away and then takes the box. If he manage to take the cube, it places it perfectly in the box |
+
+**Conculsion :** Smolvla hardly handle the rotation of the wrist. It often mises the cube, the grippre is too close or to far away from the cube.
+It places it well in the wooden box and change in live direction if the box moves; But it is often too low and pushes away the box.
