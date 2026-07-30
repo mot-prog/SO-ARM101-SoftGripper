@@ -1,4 +1,6 @@
-# 🧠 Dataset, Training Policies and Real-World Rollouts
+# Dataset, Training Policies and Real-World Rollouts
+
+**ALL THE COMMAND LINES ARE AVAILABLE IN THE [QUICKSTART](../../src/learning/quickstart.ipynb)**
 
 ## Dataset Recording
 
@@ -16,6 +18,25 @@ You can use [Lelab](https://huggingface.co/docs/lerobot/main/en/lelab) a graphic
   - `->` : Start recording an episode.
   - `<-` : Cancel/Reset the current recording.
   - `q` / `esc` : Save the dataset and upload it to the Hugging Face Hub.
+
+### Download a dataset
+
+You probably want to use online datasat which you don't have locally. For example you can use your own datasets on a powerfull computer which only servs to train models.
+To do this you HAVE to download the online dataset. You have different possibilities.
+One of them is to download it via
+
+```bahs
+hf dowload [dataset] --repo-type=dataset
+```
+
+That will download by default the dataset in `~/.cache/huggingface/hub/[dataset]`.
+If you use _lerobot_ scripts to use the datasets tools (merge, modify, delete..) you have to copy or move it in `~/.cache/huggingface/lerobot/[user]/`.
+
+```bash
+cp -rL ~/.cache/huggingface/hub/[dataset] ~/.cache/huggingface/lerobot/[user]/[dataset]
+```
+
+> -L copy the raw data.
 
 ## Local Training (ACT Policy)
 
