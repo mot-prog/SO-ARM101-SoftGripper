@@ -53,3 +53,12 @@ Des résultats bien plus intéréssant que d'habitude. :
 
 - Spatial mapping errors significantly impact placement accuracy when the box is placed on the left side of the workspace.
 - Depth perception or reachability issues occur at the boundaries of the workspace (extreme proximity or distance).
+
+## Rollout extended sur le mannequin
+
+Comme hier les résultats n'étaient pas très convaincant j'ai record 230 épisodes de plus avec des configuration différentes de la position du mannequin.
+J'ai entraîné ACT sur cette nouvelle dataset et on remarque bien une différence.
+J'ai beaucoup plus de marge dans le déplacement de mannequin (je ne suis pas obligé de l'avoir pile poile à une position). Mais dans certaines position même entraînées dans la dataset, la marge de mouvmeents du model fait que la caméra but contre le mannequin et donc le model se retrouve légèrement à côté du cylindre et n'arrive pas à se corriger.
+Ce qui est vraiment intéréssant c'est que une fois qu'il a effectué son mouvmeent et qu'il est bien placé, le model stop le robot et ne bouge plus (ou ses mouvmeents sont négligeables) c'est exactement ce qu'on recherche.
+
+ccl : Cette amélioration montre qu'il faut "juste" enrichir la data pour voir des améliorations. Avec 200/300 vidéos de plus je pense qu'ACT pourrais vraiment bien arriver à faire sa tâche dans ce petit cadre de travail.
