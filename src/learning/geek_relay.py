@@ -1,8 +1,12 @@
+import sys
 import time
 
 import cv2
 import pyfakewebcam
 from supercamera import Camera
+
+# Read the port from the command line, default to video9 if none provided
+target_port = sys.argv[1] if len(sys.argv) > 1 else "/dev/video9"
 
 print("Connecting to Geek Szitman camera...")
 try:
@@ -11,11 +15,10 @@ except Exception as e:
     print(f"Could not find the camera. Is it plugged in? Error: {e}")
     exit(1)
 
-# The camera natively outputs 640x480
 width, height = 640, 480
-fake = pyfakewebcam.FakeWebcam("/dev/video9", width, height)
+fake = pyfakewebcam.FakeWebcam(target_port, width, height)
 
-print("Streaming Geek Camera to /dev/video9... (Keep this running!)")
+print(f"Streaming Geek Camera to {target_port}... (Running in background)")
 
 while True:
     ret, frame = cam.read()
@@ -23,8 +26,5 @@ while True:
         time.sleep(0.01)
         continue
 
-    # Pyfakewebcam expects standard RGB, but OpenCV reads in BGR
     frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-
-    # Push the frame to the virtual webcam
     fake.schedule_frame(frame_rgb)
