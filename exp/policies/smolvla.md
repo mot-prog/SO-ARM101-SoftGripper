@@ -54,5 +54,5 @@ Les résultats sont vraiments décevants. On a excatement les même avantages et
 | **Left**            | 10     | 2         | 20%          | Handle way better the rotation. But unpresize when it comes to take it. Too low to place it in the box, it pushes it on the side.                                            |
 | **Middle (Center)** | 10     | 2         | 20%          | Most of the time tries to take the box. It tries first to take the cube to far away and then takes the box. If he manage to take the cube, it places it perfectly in the box |
 
-**Conculsion :** Smolvla hardly handle the rotation of the wrist. It often mises the cube, the grippre is too close or to far away from the cube.
+**Conculsion :** Smolvla hardly handle the rotation of the wrist. It often mises the cube, the gripper is too close or to far away from the cube.
 It places it well in the wooden box and change in live direction if the box moves; But it is often too low and pushes away the box.
