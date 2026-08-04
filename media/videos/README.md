@@ -6,6 +6,8 @@
 
 [teleop1](https://cloud.polytech-lille.fr/index.php/s/3KcH5Q6pbGHsryW)
 [teleop2](https://cloud.polytech-lille.fr/index.php/s/tGfqADzgn8jfaey)
+[teleop_cylinder](https://cloud.polytech-lille.fr/index.php/s/DH3gL7wSEMZMz65)
+[teleop_mannequin](https://cloud.polytech-lille.fr/index.php/s/2HtRgEjXQTtDY4o)
 
 ## Experimentations of policies
 
@@ -17,6 +19,10 @@
   [act_pick_up_cube](https://cloud.polytech-lille.fr/index.php/s/98f7NTY3RMXopTd)
   [act_press_cube](https://cloud.polytech-lille.fr/index.php/s/xgmqPjp7dxYxetB)
 
-### SMOLVLA
+### SmolVLA
 
 [smolvla16000_pick_up_red_cylinder](https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME)
+
+## Soft vs rigid
+
+https://cloud.polytech-lille.fr/index.php/s/2xo5F6yFSAW4b4t
