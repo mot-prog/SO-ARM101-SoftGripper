@@ -35,7 +35,7 @@
 
 ## 📋 Plan pour la semaine prochaine
 
-- [ ] Mettre en place un environnement de simulation de travail complet (IsaacLab ou l'environnement natif LeRobot) pour reproduire virtuellement la scène physique.
+- [ ] Mettre en place un environnement de simulation de travail complet (IsaacLab ou l'environnement natif LeRobot) pour reproduire virtuellement la scène physique(isaac beacoup trop couteux en VRAM pour mon pc).
 - [ ] Charger et exécuter un des modèles pré-entraînés identifiés (ex: SmolVLA ou ACT) dans la simulation pour observer sa robustesse et valider mon pipeline d'inférence.
 - [ ] Préparer l'architecture logicielle et les scripts nécessaires pour effectuer un Fine-Tuning de modèle de base dès la réception du bras Leader matériel.
 

@@ -34,8 +34,8 @@
 
 - [x] Enregistrer un nouveau jeu de données de 100 vidéos en fusionnant les objets (cylindre rouge + cube bleu) afin de comparer l'efficacité de la nouvelle politique ACT face à la précédente.
 - [x] Effectuer des tests de robustesse sous différentes conditions lumineuses pour évaluer la capacité de généralisation de la politique sur le jeu de données actuel.
-- [ ] Analyser la documentation théorique et les dépôts liés au _Reward Modeling_ (SARM) mentionnés dans la méthode HIL-SERL.
-- [ ] Évaluer si ACT est capable d'exploiter un dataset optimisé par une fonction de récompense (Reward) ou si cette approche est exclusive aux algorithmes de type Reinforcement Learning (SAC).
+- [x] Analyser la documentation théorique et les dépôts liés au _Reward Modeling_ (SARM) mentionnés dans la méthode HIL-SERL.
+- [x] Évaluer si ACT est capable d'exploiter un dataset optimisé par une fonction de récompense (Reward) ou si cette approche est exclusive aux algorithmes de type Reinforcement Learning (SAC).
 - [x] mettre en place plusieurs mouvements différents pour diversiffiers les tests en rigide et souple (peut s'étaller sur les semaines restantes).
 
 ## ❓ Questions pour l'encadrant

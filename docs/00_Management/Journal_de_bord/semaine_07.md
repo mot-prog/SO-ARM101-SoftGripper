@@ -32,10 +32,10 @@
 
 ## 📋 Plan pour la semaine prochaine
 
-- [ ] Après la modification de la pièce 3d de la _wrist_ caméra, record la dataset chirugicale et entraîner SARM dessus en le configurant en _dual_. Ensuite entraîner une policie acceptant SARM.
-- [ ] Conclure définitivement que la politique ACT (multicaméras) est la plus adaptée pour la suite du stage, et abandonner PI05/SmolVLA compte tenu des contraintes matérielles.
-- [ ] Concevoir la procédure d'évaluation finale (Rigide vs Souple) avec le modèle ACT entraîné.
-- [ ] Définir une grille de métriques de succès (ex: temps de complétion, glissement de l'objet, force appliquée) pour la rédaction du rapport de stage.
+- [ ] Après la modification de la pièce 3d de la _wrist_ caméra, record la dataset chirugicale et entraîner SARM dessus en le configurant en _dual_. Ensuite entraîner une policie acceptant SARM. (fait à 50%, il reste à entraîner smolvla dessus).
+- [x] Conclure définitivement que la politique ACT (multicaméras) est la plus adaptée pour la suite du stage, et abandonner PI05/SmolVLA compte tenu des contraintes matérielles.
+- [x] Concevoir la procédure d'évaluation finale (Rigide vs Souple) avec le modèle ACT entraîné.
+- [x] Définir une grille de métriques de succès (ex: temps de complétion, glissement de l'objet, force appliquée) pour la rédaction du rapport de stage.
 
 ## ❓ Questions pour l'encadrant
 
