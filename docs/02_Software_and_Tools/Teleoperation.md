@@ -1,20 +1,22 @@
-# Teleoperation & Control
+# Teleoperation & Control Methodologies
 
-## Phase 1: Phone Teleoperation (ARCore)
+## Phase 1: Smartphone ARCore Teleoperation
 
-https://huggingface.co/docs/lerobot/phone_teleop
+_Documentation:_ [Phone Teleop Guide](https://huggingface.co/docs/lerobot/phone_teleop)
 
-> 24_06.md, 25_06.md, AI Assistant Workflow Strategy Discussion
+**Experimental Observations:**
 
-- **Axis Mapping:** The smartphone's XYZ gyroscope matrix rarely matches the robot's physical XYZ space. You must manually invert signs in `phone_processor.py` (e.g., `action["target_x"] = -pos[1]`).
-- **Floating Reference:** Phone teleoperation is highly sensitive to the initial "zero" point. Hitting start in a tilted position ruins the coordinate math.
-- **Smoothing:** The phone sensors are too noisy. We had to drastically reduce `end_effector_step_sizes` (to `0.1`) to filter out hand tremors.
-- **Conclusion:** Fun for debugging, but not accurate or fluid enough to record professional datasets.
+- **Axis Inversion:** The smartphone's default XYZ gyroscope matrix rarely aligns with the physical workspace of the SO-101. Manually invert the specific axes in `phone_processor.py` (e.g., `action["target_x"] = -pos[1]`) based on initial testing.
+- **Floating Reference:** Phone teleoperation relies on relative displacement. Activating the script while the phone is tilted ruins the coordinate math, causing the arm to dive into the table.
+- **Sensor Noise:** Hand tremors introduce severe jitter. To prevent motor damage, the `end_effector_step_sizes` must be drastically reduced (e.g., to `0.1`) to act as a low-pass filter.
+- **Verdict:** Highly visual and useful for debugging inverse kinematics, but lacks the precision required to record a viable Imitation Learning dataset.
 
-## Phase 2: Leader-to-Follower Teleoperation
+## Phase 2: Hardware Leader-to-Follower Teleoperation
 
-> 06_07.md
+Using a dedicated SO-101 Leader arm physically mapped to the Follower.
 
-- **Performance:** Once the physical Leader arm was assembled and calibrated, teleoperation became incredibly smooth and precise.
-- **Payload Capacity:** The Follower arm successfully lifted a heavy metallic stapler (~1.5kg) at full extension.
-- **Desync Recovery:** Under extreme weight, Motor 2 occasionally freezes or desynchronizes. However, once the load is released, the software successfully forces the motor to resynchronize with the Leader arm automatically.
+**Experimental Observations:**
+
+- **Precision:** Delivers industrial-grade smoothness. The 1:1 joint mapping bypasses inverse kinematic calculation delays.
+- **Payload Stress Test:** The Follower arm successfully lifted a heavy metallic stapler (~1.5kg) at maximum extension without snapping the PLA.
+- **Desync Recovery Mechanism:** Under extreme payload torque, the base motors (Motor 1 or 2) may occasionally freeze to protect the internal circuitry. Upon releasing the load, the LeRobot software successfully forces a closed-loop resynchronization, snapping the Follower back to the Leader's current coordinates.

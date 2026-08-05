@@ -1,19 +1,35 @@
-# Utiliser le depth de la caméra :
+# Depth Data Integration & Video Encoding
 
 https://huggingface.co/docs/lerobot/v0.6.0/en/video_encoding_parameters#depth-streams
 
-Les données de profondeurs sont reçu sur 16 bits entiers ou des float 32 bits. C'est bien trop lours pour une IA qui doit les lire en 8bits. On concatene ces données sous cette forme :
+> [!note] I was unable to use depth on ACT in my internship
+> investigate of the use of depth could be really usefull (maybe a conversion to a gray scale video could be possible). [Source wich use the depth of the intel realsens](https://xberry.tech/xberry-lerobot-week-2-training-act-on-rgb-and-depth-data/)
+
+**Context:** Integrating Intel RealSense D405 depth sensors into standard RGB-centric Vision-Language-Action (VLA) architectures.
+
+## 1. The "Stacking Hack" (Legacy RGB-D Integration)
+
+Standard lightweight policies (like ACT's ResNet backbone) are hardcoded to process 3-channel (RGB) images. Feeding them a raw 1-channel depth map causes a tensor shape mismatch.
+
+- **The Workaround:** Instead of rewriting the PyTorch neural network architecture, duplicate the 1-channel depth array across three channels (R=Depth, G=Depth, B=Depth).
+- **Result:** To the AI, it looks like a standard grayscale image, but the pixel intensities actually represent precise 3D spatial distances. The dataset is then saved with `"video.is_depth_map": false` to trick the framework.
+
+## 2. Native Depth Encoding (LeRobot v0.6+)
+
+LeRobot now natively supports processing depth data. However, raw depth data (16-bit integers or 32-bit floats) is too heavy for standard ML pipelines. LeRobot compresses physical distances into highly efficient HEVC video pixels.
+
 ![depthSteam](../../media/pictures/depth_stream.png)
 
-Certains paramètres sont personnalisables et on chacun un rôle :
-| Parameter | Type | Default | Description |
-| --------------- | ------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `vcodec` | `str` | `"hevc"` | HEVC Main 12 (a 12-bit-capable codec, MP4-compatible). |
-| `extra_options` | `dict` | `{"x265-params": "lossless=1"}` | **Depth defaults to lossless** (exact round-trip); `crf` is ignored. Pass `extra_options={}` and set `crf` for a smaller lossy stream. |
-| `pix_fmt` | `str` | `"gray12le"` | Single-channel 12-bit pixel format used to carry the quantized codes. |
-| `depth_min` | `float` | `0.01` | Depth in metres mapped to quantum `0`. Values below are clipped on decode. |
-| `depth_max` | `float` | `10.0` | Depth in metres mapped to quantum `4095`. Values above are clipped on decode. |
-| `shift` | `float` | `3.5` | Pre-log offset (metres) used in logarithmic quantization for numerical stability near zero. Must satisfy `depth_min + shift > 0`. |
-| `use_log` | `bool` | `True` | If `true`, quantize in log-space (recommended for typical depth sensors). Set to `false` for uniform/linear quantization. |
+### Critical `info.json` Parameters
 
-Dans `info.json` on retrouve toutes les infos du _rgb_encoder_ (les infos de la caméras donc dont les infos depth) et toutes ces infos font référence à la première capture faite dans la dataset. Donc même si on change par la suite les paramètres de l'encoder cela conservera ces données dans ce .json.
+| Parameter   | Type    | Default      | Description & Robotics Context                                                                                                                                                                                    |
+| :---------- | :------ | :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vcodec`    | `str`   | `"hevc"`     | High Efficiency Video Coding (Main 12). Capable of storing 12-bit gradients.                                                                                                                                      |
+| `pix_fmt`   | `str`   | `"gray12le"` | Single-channel 12-bit grayscale format used to carry the quantized depth codes.                                                                                                                                   |
+| `depth_min` | `float` | `0.01`       | The closest physical distance (in meters). Mapped to pixel value `0`.                                                                                                                                             |
+| `depth_max` | `float` | `10.0`       | The furthest distance (in meters). Mapped to pixel value `4095`.                                                                                                                                                  |
+| `use_log`   | `bool`  | `True`       | **CRITICAL:** If `true`, squashes physical distances logarithmically. This provides high precision for objects close to the gripper and lower precision for the background, saving massive amounts of disk space. |
+
+### ⚠️ Hardware Interaction Warning
+
+Never leave the **RealSense Viewer** application running while attempting to launch a LeRobot script. The viewer locks the USB serial bus, and Python will fail to initialize the `rgb_encoder` with a `Failed to connect` error. Use `Rerun` via LeRobot for live telemetry visualization instead.
