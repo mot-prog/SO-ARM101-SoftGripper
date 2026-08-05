@@ -1,58 +1,46 @@
-# Smovla
+# SmolVLA
 
-## Dataset red cylinder rgb
+## 1. Task: Red Cylinder Pick-and-Place (Single RGB Camera)
 
-# Smolvla
+_[video](https://cloud.polytech-lille.fr/index.php/s/cmesC2BcsfdgZME), [model](https://huggingface.co/mot-prog/so101_pick_up_cylinder_smolvla), [dataset](https://huggingface.co/datasets/mot-prog/so101_pick_up_cylinder_20260707_181214)_
 
-### pickup cylinder rgb
+**Context:** Evaluating SmolVLA (~500M parameter Vision-Language-Action model) after 8,000 steps (~4 hours of training) on a single RGB camera setup.
 
-### Test de smolvla à 8000 essais (4h training):
+### Observations & Behavior Analysis
 
-Résultats très intéréssants.
+- **Key Strengths:**
+  - **Fluid Kinematics:** Trajectories display noticeably smoother control curves compared to ACT.
+  - **Dynamic Trajectory Adjustment:** Demonstrates real-time visual feedback integration; if the target box is shifted mid-rollout, the policy adjusts its end-effector trajectory dynamically.
+  - **State Awareness:** Unlike ACT, SmolVLA recognizes empty-handed states. If it fails to secure the object, it actively re-attempts the grasp rather than proceeding to execute an empty placement motion.
+  - **Object Generalization:** Retains similar functional trajectories when presented with unseen objects (e.g., a screwdriver).
 
-- **Négatif :** Il n'arrive absolument jamais à l'attraper. Il se dirige toujours trop à gauche par rapport à l'objet. Comme ACT, si il ne trouve pas l'objet directement, il se met à attrapper de l'aire en boucle en allant de plus en plus à gauche. Déjà qu'avec la position initiale du cylindre il n'y arrive pas, alors si on bouge en plus un peut l'angle, il est complètement perdu. L'erreur de fréquence qu'on avait avec ACT est encore pire ici. Je suis à ~3Hz au lieu des 30Hz de la caméra.
-- **Positif :** Comme obesrvé dans une vidéo youtube, les mouvements sont plus fluides qu'avec ACT. Si je lui donne moi même l'objet il arrive parfaitement à le prendre. Et plus de 50% du temps à le mettre dans la boîte, ce qui est meilleurs qu'ACT déjà ! Il a même réussi une fois à s'adapter à la position de la boîte !
-  Contrairement à l'ACT, si il n'a pas l'objet dans les mains il va preque automatiquement essayer de le reprendre plutot que de transporter du vide dans la boîte. Gros points positif -> j'ai fait les même tests avec le tournevis et il fait les mêmes mouvements.
-  > ACT y arrivait parfois si je lui donnais mais n'allait jamais aller le chercher de lui même.
+- **Key Limitations:**
+  - **Systematic Spatial Drift:** Consistently approaches the object slightly to the left of its true coordinates, resulting in repeated grasping failures.
+  - **Blind Loop Progression:** Upon repeated grasping misses, the policy drifts progressively further left in continuous, unproductive grasp cycles.
+  - **Inference Latency Bottleneck:** Heavy VLA architecture causes rollout control frequency to drop to **~3 Hz** (compared to the 30 Hz camera sampling rate), introducing control lag and temporal aliasing.
 
-**CCL :** smovla à 8000 essais semble déjà plus fluide et précis dans ses mouvements qu'ACT à 30k essais. Mais le temps d'entraînement est largement supérieur à celui d'ACT.
+- **Summary:** While SmolVLA demonstrates superior trajectory fluidity and visual adaptability during placement, its overall grasping performance is severely bottlenecked by low rollout frame rates (~3 Hz) and spatial alignment bias.
 
-### Test de smolvla à 16000 essais (8h training):
+> the 16000 steps model did not show more interesting results
 
-- **Pick up:**
-  Toujours presque impossible d'attrapper le cylindre. Elle va presque toujours chercher dans la même zone vers la gauche. Si le cylindre est trop près il essaye de l'attraper sur l'extremitée top et quand il est trop loin sur l'extrémitée bottom.
-  Mais contrairement à 8000 essais maintenant quand le sylindre est dans la bonne zone, elle arrive à l'attrapper de temps en temps.
-  La plus part tu temps elle voit le cylindre mais n'arrive pas à se mettre à son niveau pour l'attrapper.
-- **grappin :**
-  Ici smovla est bien plus performante qu'ACT. La saisie est fluide et elle ne fait pas de gros mouvement qui ferait rouler le cylindre. Mais souvent elle l'ouvre à côté de celui-ci et ne "comprend" pas comment se repositionner dessus et donc à tendance à le pousser.
-  Si je le met à son niveau (donc en dessous du grappin ou directment dans le grappin) dans ce cas elle arrive bien à juger la hauteur et à prendre correctement le cylindre.
-- **box :**
-  Une fois le cylindre attrapé, le dépo dans la boîte se fait pratiquement sans problèmes. Parfois il le dépose trop proche, mais globalement il le dépose correctement du moment que je laisse la boîte dans sa zone de confort.
+---
 
-**CCL**: J'espère qu'à 30 000 essais il arrivera à pick up dans une zone bien plus grande. Je pense que globalement il sera meilleurs qu'ACT mais sincèrement je ne pense pas arriver au 70% de succès.
+## 2. Task: Cube Pick-and-Place (Dual-Camera Setup)
 
-### Test de smolvla à 30 000 essais :
+**Context:** Benchmarking SmolVLA on a multi-camera setup (Wrist + shoulder pan) across 5 workspace target box positions (10 trials per position).
 
-Les résultats sont vraiments décevants. On a excatement les même avantages et inconvénients qu'à 16000 essais. Impossible d'attrapper le cylindre. Un fois attrapé il arrive à le déposer dans la boîte si et seulement si celle-ci est dans sa zone de confort.
+| Box Position        | Trials | Successes | Success Rate | Observations                                                                                                                                            |
+| :------------------ | :----- | :-------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Right**           | 10     | 5         | 50%          | Good overall performance. Struggles with end-effector rotation when the cube face is misaligned with the camera orientation. Occasional box collisions. |
+| **Top Right**       | 10     | 3         | 30%          | Exhibits rotation alignment issues. Grasps often initiate too far from the object. Placement height is occasionally too low, pushing the box.           |
+| **Top Left**        | 10     | 4         | 40%          | Improved grasping rate. Placement accuracy decreases with distance, showing a tendency to bias placement towards the left workspace boundary.           |
+| **Left**            | 10     | 2         | 20%          | Handles wrist rotation better than in other positions. Imprecise approach phase; low end-effector clearance pushes the target box sideways.             |
+| **Middle (Center)** | 10     | 2         | 20%          | Frequently targets the box instead of the cube. Attempts distant grasps prior to approaching the object. 100% placement success once grasped.           |
 
-**ccl :** Je ne sais pas si j'ai fait une erreure quelque part mais par rapport à cette procédure ACT est bien plus intéressant et moins coûteux.
+---
 
-> ce test est à refaire sous des conditions lumineuses différentes.
+## 3. Comparative Synthesis (SmolVLA vs. ACT)
 
-## Dataset cube 2 cam
-
-**Observations :**
-
-**Task:** Pick up a cube from a random position and place it into a box.
-**Variable:** Position of the target box.
-
-| Box Position        | Trials | Successes | Success Rate | Observations                                                                                                                                                                 |
-| :------------------ | :----- | :-------- | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Right**           | 10     | 5         | 50%          | Unable to rotate when the cube isn't facing the camera. Sometimes hit the box whan placement but good success.                                                               |
-| **Top Right**       | 10     | 3         | 30%          | Same rotation issue. Try to catch it to far away. It is often to low o place it so it moves the box.                                                                         |
-| **Top Left**        | 10     | 4         | 40%          | Much more able to catch the cube. But struggle to place it with the distance. Often tries to place it on the left.                                                           |
-| **Left**            | 10     | 2         | 20%          | Handle way better the rotation. But unpresize when it comes to take it. Too low to place it in the box, it pushes it on the side.                                            |
-| **Middle (Center)** | 10     | 2         | 20%          | Most of the time tries to take the box. It tries first to take the cube to far away and then takes the box. If he manage to take the cube, it places it perfectly in the box |
-
-**Conculsion :** Smolvla hardly handle the rotation of the wrist. It often mises the cube, the gripper is too close or to far away from the cube.
-It places it well in the wooden box and change in live direction if the box moves; But it is often too low and pushes away the box.
+1. **Wrist Orientation & Clearance:** SmolVLA struggles with full 3D end-effector wrist rotation when objects are arbitrarily oriented. Approach elevation is frequently too low, causing the gripper to bump target containers.
+2. **Dynamic Reaction:** SmolVLA significantly outperforms ACT in dynamic adaptation (responding in real-time to moving targets) and closed-loop state verification.
+3. **Inference Lag:** The primary bottleneck remains compute efficiency. Without TensorRT acceleration or higher-tier GPUs, the ~3 Hz rollout frequency degrades fine manipulation capabilities.

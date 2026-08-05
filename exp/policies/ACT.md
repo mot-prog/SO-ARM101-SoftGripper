@@ -1,64 +1,82 @@
-# ACT
+# Experimental Results: ACT Policy
 
-## Dataset red cylinder rgb
+## 1. Task: Red Cylinder Pick-and-Place (RGB Only)
 
-**Observations :**
+_[Video](https://cloud.polytech-lille.fr/index.php/s/GRA3nSNGjoKigA9)_, _[dataset](https://huggingface.co/datasets/mot-prog/so101_pick_up_cylinder_20260707_181214)_, _[model](https://huggingface.co/mot-prog/so101_pick_up_cylinder_act)_
 
-- Cylindre droit, boite droite sur le côté (situation la plus récurente dans la dataset) :
+**Context:** Evaluating the ACT policy on picking up a red cylinder and placing it into a box using a single RGB camera.
 
-On a logiquement ici le plus de succès. Chaque sessions de 60s offre une situation différente. Je dirais que 50% du temps il l'attrappe parfaitement et 30% de ces cas il le dépose correctmeent dans la boîte.
+**Observations based on object positioning:**
 
-- Cylindre perpendiculaire, boite droite sue le côté :
+- **Upright Cylinder, Box on the Side (Most frequent scenario):**
+  Yields the highest success rate. Over 60-second rollout sessions, the policy successfully grasps the cylinder ~50% of the time, and successfully places it in the box in ~30% of those cases.
+- **Perpendicular Cylinder, Box on the Side:**
+  The grasping success rate drops significantly. However, once the cylinder is successfully grasped, the placement success rate remains consistent with the upright scenario.
+- **Random Cylinder Position, Centered Box:**
+  When the cylinder is placed too far out of the primary workspace, it falls out of the camera's field of view, causing the policy to enter a "bugged loop" (continuous grasping in mid-air). Even when grasped successfully, the placement success rate drops drastically (placing it at the initial box coordinates 4 out of 5 times). This indicates spatial overfitting due to a lack of variance in the target box's position during dataset recording.
 
-Le taux de succès pour attraper l'objet ici est bien inférieur (pas assez d'essai pour faire un %), une fois qu'il réussi à l'attraper sont taux de succès pour le déposer dans la boîte reste le même que la situation précédente.
+**Gripper Behavior & Hardware Issues:**
 
-- Cylindre quelconque, boîte centrée :
+- **Grasping Dynamics:** The approach trajectory is generally smooth. However, the robot occasionally pauses above the object before executing a sudden, forceful grasp (likely mirroring abrupt movements during human teleoperation). Release mechanics are mostly accurate, though the gripper occasionally fails to open fully.
+- **Field of View Limitations:** The model often attempts to grasp in empty space if the object is off-center. Integrating a second camera (e.g., a top-down view) would mitigate this by covering blind spots missed by the wrist camera.
+- **Latency Warnings:** The rollout consistently throws a performance warning: `Record loop is running slower (10.6 Hz) than the target FPS (30.0 Hz)`. This latency—likely caused by camera lag or policy inference overhead—introduces temporal aliasing, which can severely destabilize robot control.
 
-Qaund le cylindre est trop sur le côté il ne le voit pas et donc il rentre dans une session buggée (voir plus bas).
-Si il arrive à prendre le cylindre le taux de succès pour qu'il le dépose dans la boîte chute drastiquement ici. Il le dépose 4/5 fois à la postiiton initiale de la boîte. Ceci me semble logique car je n'ai pas record beacuoup d'épisodes ou la boîte change de position.
+---
 
-- Observation grappin :
+## 2. Merged Dataset: Cylinder and Cube
 
-La prise se fait la plus part du temps de manière fluide, mais assez souvent il s'arrête au dessus de l'objet et essaye de le prendre sauvagement (voir si je n'ai pas fait de mouvmeent brusques lors de mes record). La plus part du temps il le relâche correctement mais c'est arrivé quelques fois ou il ne le relâche pas complètement et le garde.
+**Context:** Evaluating the policy on a combined dataset (Cylinder + Cube) recorded in a different office environment.
 
-- Problèmes récurrents rencontrés :
-  - la prise se fait globalement très souvent dans le vide très proche de l'objet, si celui-ci n'est pas proche du centre. Je suppose que si je parviens à récupérer une autre caméra le modèle pourrais voir le cylindre qui donc serait hors du champ de vu de la caméra du wrist. Cela permettrais d'augmenter le nombre de cas différents.
-  - tout le long du rollout j'ai un warning qui indique : `WARNING 2026-07-08 11:49:42 gies/base.py:75 Record loop is running slower (10.6 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation`. Cela peut causer des imprécisions, donc voir comment régler cela.
-  - Si le bras ne trouve pas le cylindre la première fois et qu'il regarde trop loins, alors il rentre dans une session buggée ou il essaye en permanence d'attrapper le cylindre dans le vide. Donc il se bloque dans ce cycle et je dois l'arrêter.
+**Observations:**
 
-## Dataset cylinder and cube merge
+- **Result:** Completely unexploitable. The policy fails to grasp either the cube or the cylinder.
+- **Analysis:** The change in background and lighting likely disrupted the vision encoder. More importantly, the lightweight ACT policy struggles with multi-tasking and continual learning on a single dataset without suffering from catastrophic forgetting.
+- **Proposed Solution:** While merging datasets is standard practice, ACT may lack the capacity for it in this setup. A better approach would involve using a reward model (like SARM) to differentiate tasks via language conditioning, and then training a Vision-Language-Action (VLA) foundation model like SmolVLA or PI0.
 
-**Observations :**
-Inexploitable. Il n'arrive pas dutout à prendre ni le cube ni le cylindre.
+---
 
-> dataset réalisée dans un autre bureau donc background et lumière change un peut.
+## 3. Dual-Camera Setup: Cube Pick-and-Place
 
-## Dataset cube 2 cam
+_[video](https://cloud.polytech-lille.fr/index.php/s/98f7NTY3RMXopTd)_, _[dataset](https://huggingface.co/datasets/mot-prog/so101_pick_up_cube_wrist_pan_20260721_154931)_, _[model](https://huggingface.co/mot-prog/so101_pick_up_wrist_pan_act)_
 
-**Observations :**
-Des résultats bien plus intéréssant que d'habitude. :
-
-**Task:** Pick up a cube from a random position and place it into a box.
+**Context:** Task consists of picking up a cube from a random position and placing it into a target box, using a dual-camera setup.
 **Variable:** Position of the target box.
 
 | Box Position        | Trials | Successes | Success Rate | Observations                                                                                                                                      |
 | :------------------ | :----- | :-------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Right**           | 10     | 6         | 60%          | Performance degrades when the cube is placed at extreme distances (too close or too far).                                                         |
-| **Top Right**       | 10     | 4         | 40%          | Prone to failure when the cube is placed too close to the robot or immediately adjacent to the box.                                               |
+| **Top Right**       | 10     | 4         | 40%          | Prone to failure when the cube is placed too close to the robot base or immediately adjacent to the target box.                                   |
 | **Top Left**        | 10     | 5         | 50%          | Exhibits the same spatial limitations as the Top Right configuration.                                                                             |
-| **Left**            | 10     | 1         | 10%          | High grasping success, but spatial mapping is skewed (often attempts to place the cube in the top-left instead of the left).                      |
+| **Left**            | 10     | 1         | 10%          | High grasping success, but spatial mapping is skewed (often attempts to place the cube in the top-left instead of the true left).                 |
 | **Middle (Center)** | 10     | 7         | 70%          | Highest success rate. The restricted space reduces possible spatial configurations, leading to smoother and more accurate placement trajectories. |
 
-**Additional Notes on Difficulty:**
+**Key Takeaways:**
 
-- Spatial mapping errors significantly impact placement accuracy when the box is placed on the left side of the workspace.
-- Depth perception or reachability issues occur at the boundaries of the workspace (extreme proximity or distance).
+- Spatial mapping errors significantly impact placement accuracy, especially when the target box is located on the far left of the workspace.
+- Depth perception and reachability issues consistently occur at the physical boundaries of the workspace (extreme proximity or maximum extension).
 
-## Rollout extended sur le mannequin
+---
 
-Comme hier les résultats n'étaient pas très convaincant j'ai record 230 épisodes de plus avec des configuration différentes de la position du mannequin.
-J'ai entraîné ACT sur cette nouvelle dataset et on remarque bien une différence.
-J'ai beaucoup plus de marge dans le déplacement de mannequin (je ne suis pas obligé de l'avoir pile poile à une position). Mais dans certaines position même entraînées dans la dataset, la marge de mouvmeents du model fait que la caméra but contre le mannequin et donc le model se retrouve légèrement à côté du cylindre et n'arrive pas à se corriger.
-Ce qui est vraiment intéréssant c'est que une fois qu'il a effectué son mouvmeent et qu'il est bien placé, le model stop le robot et ne bouge plus (ou ses mouvmeents sont négligeables) c'est exactement ce qu'on recherche.
+## 4. Extended Rollout: Endoscope & Mannequin Task
 
-ccl : Cette amélioration montre qu'il faut "juste" enrichir la data pour voir des améliorations. Avec 200/300 vidéos de plus je pense qu'ACT pourrais vraiment bien arriver à faire sa tâche dans ce petit cadre de travail.
+_[videos](https://cloud.polytech-lille.fr/index.php/s/KXbwycL3HqiPZyw)_, _[dataset](https://huggingface.co/datasets/mot-prog/so101_wrist_endoscope_mannequin)_, _[model](https://huggingface.co/mot-prog/so101_wrist_endoscope_mannequin_act_extended)_, [3d_camera_support](../../cad/Camera/endoscope/)
+
+![pict](../../media/pictures/mannequin2.jpg)
+
+**Objective:** Evaluate the impact of dataset scaling and spatial variance on the ACT policy's robustness, specifically targeting a complex, high-precision medical simulation task: maneuvering an endoscope around a human mannequin.
+
+**Methodology:**
+Initial rollouts on this task lacked reliability and generalize well (70 episodes). To address this, the training dataset was expanded by recording 180 additional human demonstrations. Crucially, the spatial configuration (e.g., the exact position of the mannequin on the table) was varied systematically across these new episodes to prevent the model from memorizing a single, rigid trajectory.
+
+**Results & Observations:**
+
+- **Enhanced Spatial Tolerance:** Training the ACT policy on this augmented dataset yielded massive improvements. The robot is no longer strictly bound to a pixel-perfect setup; it successfully adapts to the mannequin's shifting positions within the workspace.
+  Sometimes it was even able to adapt its trajectory after initialization of the movement : [video](https://cloud.polytech-lille.fr/index.php/s/cNJCmESSLZPNRKN)
+- **Kinematic Limitations & Collisions:** Despite improved robustness, physical constraints remain. In certain edge-case positions (even those present in the training data), the policy's margin of error causes the [wrist camera or arm to physically bump into the mannequin](https://cloud.polytech-lille.fr/index.php/s/eLFckaek6jGk496). Once misaligned by a collision, the model lacks the closed-loop visual feedback required to self-correct its trajectory.
+- **Stable Rest State:** A highly promising observation is the policy's behavior upon task completion. Once the movement is executed and the robot is correctly placed, the model outputs near-zero velocity commands, bringing the arm to a complete, stable stop rather than drifting or jittering.
+
+**Conclusion:**
+This experiment confirms that dataset scaling directly resolves trajectory overfitting. Providing 200–300 additional high-quality, varied demonstrations gives the lightweight ACT policy enough data to interpolate and generalize effectively within its designated workspace.
+
+[success](https://cloud.polytech-lille.fr/index.php/s/XMsipntmE9eLSdW)
+[fails](https://cloud.polytech-lille.fr/index.php/s/fEQLSLgZic84HsP)

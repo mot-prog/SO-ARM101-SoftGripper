@@ -14,6 +14,8 @@ The objective of this experiment is to evaluate the performance of three differe
 
 #### A. Rigid Gripper (Baseline)
 
+_[video](https://cloud.polytech-lille.fr/index.php/s/xgmqPjp7dxYxetB)_
+
 _The control group. The AI model was natively trained using this hardware._
 
 | Position    | Grasp Success | Avg Time (s)     | Slippage (Count) | Algorithmic Err | Mechanical/Gripper Err |
@@ -27,7 +29,9 @@ _The control group. The AI model was natively trained using this hardware._
 
 #### B. IceSL Lattice TPU Gripper
 
-_Qualitative Notes: Gripper errors were primarily caused by mechanical instability. The pliers tend to shift perpendicularly to their intended operating axis when grasping a rigid object. This shifting causes slippage and occasional drops. (Note: Every mechanical error resulted in a recorded slippage)._
+_[video](https://cloud.polytech-lille.fr/index.php/s/xyBfBY2dwz8EGNg) (do not shows results as good as the real test)_
+
+_Qualitative Notes: Gripper errors were primarily caused by mechanical instability. The pliers tend to [shift perpendicularly to their intended operating axis when grasping a rigid object](https://cloud.polytech-lille.fr/index.php/s/sB7sLsrFA7BASPY). This shifting causes slippage and occasional drops. (Note: Every mechanical error resulted in a recorded slippage)._
 
 | Position    | Grasp Success | Avg Time (s)      | Slippage (Count) | Algorithmic Err | Mechanical/Gripper Err |
 | ----------- | ------------- | ----------------- | ---------------- | --------------- | ---------------------- |
@@ -40,7 +44,10 @@ _Qualitative Notes: Gripper errors were primarily caused by mechanical instabili
 
 #### C. Air-Band TPU Gripper
 
-_Qualitative Notes: Errors were characterized by severe slippage leading to failed grasps, and "reverse deformation" (the bands bending backward). Even during successful lifts, the cube was often caught in an unintended orientation (see video documentation). Rq: slight breaks on the structure supposed to hold the tpu at the end of the clamps, during experimental tests (where here before)._
+_[video](https://cloud.polytech-lille.fr/index.php/s/WemkfJpjm8BqbD9)_
+_[slippage](https://cloud.polytech-lille.fr/index.php/s/7f3C6tZAWifsKn4)_
+
+_Qualitative Notes: Errors were characterized by severe slippage leading to failed grasps, and "reverse deformation" ([the bands bending backward](https://cloud.polytech-lille.fr/index.php/s/4r48zibzggfidjt)). Even during successful lifts, the cube was often caught in an unintended orientation (see video documentation). Rq: slight breaks on the structure supposed to hold the tpu at the end of the clamps, during experimental tests (where here before)._
 
 | Position    | Grasp Success | Avg Time (s)      | Slippage (Count) | Algorithmic Err | Mechanical/Gripper Err |
 | ----------- | ------------- | ----------------- | ---------------- | --------------- | ---------------------- |
